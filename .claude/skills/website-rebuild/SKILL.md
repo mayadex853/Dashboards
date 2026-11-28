@@ -1,9 +1,9 @@
 ---
-name: speaker-site-redesign
+name: website-rebuild
 description: Redesign an author's or speaker's website into a cinematic, booking-focused homepage concept, published as a private Artifact. Use whenever the user shares a speaker, author, coach, or personal-brand site URL and wants it to look more impressive, premium, "larger than life", elite, or less basic. Also use for "liven up this site", "make her/him look like a keynote speaker", or "redesign this author site", even if they never say the word skill or artifact.
 ---
 
-# Speaker Site Redesign
+# Website Rebuild
 
 Turn a plain author/speaker site into a cinematic homepage concept that positions the person as a premium keynote speaker. The output is one private, shareable Artifact page the user can show the client for approval before any real build.
 

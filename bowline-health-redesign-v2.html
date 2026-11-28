@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bowline Health – Redesign Concept v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#4fbf6b;       /* from their knot logo */
+  --green-soft:#d9f0df;
+  --forest:#0f2f27;
+  --forest-2:#17443a;
+  --ink:#1b2f2a;
+  --ink-soft:#52665f;
+  --cream:#fbf9f3;
+  --sand:#f1ede1;
+  --glow:#ffe9b8;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.015em;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--green)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;padding:16px 0;transition:background .4s,backdrop-filter .4s,padding .4s}
+nav.solid{background:rgba(15,47,39,.82);backdrop-filter:blur(14px);padding:10px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;font-family:Fraunces,Georgia,serif;font-size:1.35rem;white-space:nowrap}
+.logo img{width:40px;height:40px;border-radius:50%;background:#fff}
+.links{display:flex;gap:28px;font-size:.92rem;align-items:center}
+.links a{text-decoration:none;color:rgba(255,255,255,.82)}
+.links a:hover{color:#fff}
+.pill{background:var(--green);color:var(--forest)!important;padding:11px 22px;border-radius:99px;font-weight:600;white-space:nowrap}
+@media(max-width:860px){.links a:not(.pill){display:none}}
+@media(max-width:420px){.logo{font-size:1.1rem}.logo img{width:34px;height:34px}.pill{padding:9px 14px;font-size:.85rem}}
+
+/* HERO – their photo, full bleed */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--forest);color:#fff}
+.stage{position:absolute;left:50%;top:50%;min-width:100%;min-height:100%;aspect-ratio:3/2;transform:translate(-50%,-50%);animation:kb 28s ease-in-out infinite alternate}
+.stage img{width:100%;height:100%;display:block;object-fit:cover}
+@keyframes kb{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.09)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:
+   linear-gradient(90deg,rgba(15,47,39,.88) 0%,rgba(15,47,39,.55) 30%,rgba(15,47,39,0) 52%),
+   linear-gradient(0deg,rgba(15,47,39,.7) 0%,transparent 38%),
+   linear-gradient(180deg,rgba(15,47,39,.45),transparent 20%)}
+/* glowing "hand on shoulder" hotspot */
+.spot{position:absolute;left:48%;top:46%;width:0;height:0;z-index:2}
+.spot i{position:absolute;left:-18px;top:-18px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,#fff,var(--glow) 55%,transparent 72%);animation:pulse 4.5s ease-in-out infinite}
+.spot i:nth-child(2){animation-delay:1.1s;left:-18px}
+.spot i:nth-child(3){animation-delay:2.2s}
+@keyframes pulse{0%{transform:scale(.4);opacity:.95}100%{transform:scale(5);opacity:0}}
+.spot span{position:absolute;left:34px;top:-16px;white-space:nowrap;font-size:.8rem;letter-spacing:.04em;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.3);opacity:0;animation:tip 9s ease-in-out 2.5s infinite}
+@keyframes tip{0%,6%{opacity:0;transform:translateX(-8px)}14%,70%{opacity:1;transform:none}82%,100%{opacity:0}}
+.hero .wrap{position:relative;z-index:3;width:100%;padding-bottom:clamp(60px,11vh,120px);padding-top:150px}
+.hero h1{font-size:clamp(2.8rem,6vw,5.2rem);max-width:7.4em;margin:18px 0 22px}
+.hero .lead{max-width:24em}
+@media(max-width:760px){.hero h1{max-width:none}.hero .lead{max-width:none}}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:rgba(255,255,255,.86);max-width:33em}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:99px;text-decoration:none;font-weight:600;transition:transform .3s,box-shadow .3s,background .3s}
+.btn.primary{background:var(--green);color:var(--forest);box-shadow:0 14px 40px -12px rgba(79,191,107,.8)}
+.btn.primary:hover{transform:translateY(-3px)}
+.btn.ghost{color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.scroll{position:absolute;right:28px;bottom:32px;z-index:3;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:14px}
+.scroll::after{content:"";width:1px;height:60px;background:linear-gradient(#fff,transparent);animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:760px){
+  .hero::before{background:linear-gradient(0deg,rgba(15,47,39,.95) 0%,rgba(15,47,39,.7) 42%,rgba(15,47,39,0) 72%),linear-gradient(180deg,rgba(15,47,39,.5),transparent 20%)}
+  .stage{left:38%}
+  .scroll{display:none}.spot span{display:none}
+}
+
+/* marquee */
+.marquee{background:var(--forest);color:#fff;padding:26px 0;overflow:hidden;white-space:nowrap}
+.marquee div{display:inline-flex;gap:46px;animation:slide 38s linear infinite;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.5rem,3vw,2.3rem)}
+.marquee b{font-style:normal;color:var(--green);font-weight:400}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* statement */
+section{padding:clamp(80px,12vw,150px) 0}
+.statement{background:var(--cream)}
+.statement h2{font-size:clamp(2rem,5vw,4rem);max-width:17em;margin:18px 0 28px;color:var(--forest)}
+.statement h2 em{color:var(--green);font-style:italic}
+.statement p{max-width:36em;color:var(--ink-soft);font-size:1.1rem}
+.feel-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid rgba(15,47,39,.15)}
+.feel{padding:30px 24px 10px 0;position:relative}
+.feel+.feel{padding-left:24px;border-left:1px solid rgba(15,47,39,.12)}
+.feel h3{font-size:2rem;color:var(--forest);margin-bottom:8px}
+.feel h3::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--green);margin-bottom:18px;box-shadow:0 0 0 0 rgba(79,191,107,.5);animation:ping 3.6s ease-out infinite}
+.feel:nth-child(2) h3::before{animation-delay:.9s}.feel:nth-child(3) h3::before{animation-delay:1.8s}.feel:nth-child(4) h3::before{animation-delay:2.7s}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,191,107,.55)}70%,100%{box-shadow:0 0 0 18px rgba(79,191,107,0)}}
+.feel p{font-size:.95rem;color:var(--ink-soft)}
+@media(max-width:860px){.feel-row{grid-template-columns:1fr 1fr}.feel:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:480px){.feel-row{grid-template-columns:1fr}.feel+.feel{padding-left:0;border-left:0;border-top:1px solid rgba(15,47,39,.12)}}
+
+/* lived experience – their second photo */
+.lived{background:var(--sand);overflow:hidden}
+.lived .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,6vw,90px);align-items:center}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(15,47,39,.5)}
+.arch img{position:absolute;left:50%;top:0;height:100%;width:auto;min-width:100%;object-fit:cover;object-position:52% 50%;transform:translateX(-50%) scale(1.25);will-change:transform}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,47,39,.35),transparent 40%)}
+.ring-deco{position:absolute;width:150px;height:150px;right:-30px;bottom:50px;z-index:2;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.imgcol{position:relative}
+.badge{position:absolute;left:-18px;bottom:34px;z-index:3;background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 18px 40px -16px rgba(15,47,39,.45);font-size:.88rem;display:flex;gap:12px;align-items:center}
+.badge b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.05rem;color:var(--forest)}
+.badge i{width:12px;height:12px;border-radius:50%;background:var(--green);animation:ping 3.6s ease-out infinite}
+.lived blockquote{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.12;color:var(--forest);margin:18px 0 24px}
+.lived blockquote em{color:var(--green)}
+.lived p{color:var(--ink-soft);max-width:30em}
+.lived .btn{margin-top:30px;background:var(--forest);color:#fff}
+@media(max-width:860px){.lived .wrap{grid-template-columns:1fr}.arch{max-width:420px}}
+
+/* services – interactive */
+.services{background:var(--forest);color:#fff;position:relative;overflow:hidden}
+.services::before{content:"";position:absolute;width:800px;height:800px;right:-300px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(79,191,107,.22),transparent 65%)}
+.services h2{font-size:clamp(2.2rem,5vw,4rem);margin:16px 0 14px}
+.services .sub{color:rgba(255,255,255,.7);max-width:34em}
+.svc-wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,80px);margin-top:60px;align-items:start}
+.tabs{display:flex;flex-direction:column}
+.tab{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:18px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14);font-family:Fraunces,Georgia,serif;font-size:clamp(1.3rem,2.2vw,1.8rem);font-weight:300;color:rgba(255,255,255,.55);transition:color .3s,padding .35s}
+.tab small{font-family:Inter,sans-serif;font-size:.72rem;letter-spacing:.15em;color:rgba(255,255,255,.35)}
+.tab:hover{color:#fff}
+.tab[aria-selected=true]{color:#fff;padding-left:14px;border-bottom-color:var(--green)}
+.tab[aria-selected=true] small{color:var(--green)}
+.tab:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.panel{position:sticky;top:110px;min-height:340px;padding:44px 40px;border-radius:30px;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);overflow:hidden}
+.panel .num{position:absolute;right:26px;top:-10px;font-family:Fraunces,Georgia,serif;font-size:11rem;font-weight:300;color:rgba(79,191,107,.16);line-height:1}
+.panel h3{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:16px;position:relative}
+.panel p{position:relative;color:rgba(255,255,255,.82);font-size:1.08rem;max-width:30em}
+.panel .anim{animation:swap .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+@media(max-width:860px){.svc-wrap{grid-template-columns:1fr}.panel{position:relative;top:0;order:-1;min-height:280px;padding:34px 26px}.panel .num{font-size:8rem}}
+
+/* reach – rope path */
+.reach{background:var(--cream)}
+.reach h2{font-size:clamp(2rem,4.6vw,3.6rem);color:var(--forest);margin:14px 0 14px;max-width:14em}
+.reach .sub{color:var(--ink-soft);max-width:36em}
+.route{position:relative;margin-top:70px}
+.route svg{position:absolute;left:0;top:34px;width:100%;height:80px;overflow:visible}
+.route path{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 3s ease}
+.route.in path{stroke-dashoffset:0}
+.stops{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stop{text-align:center}
+.stop .node{width:70px;height:70px;margin:0 auto 22px;border-radius:50%;background:#fff;border:2px solid var(--green);display:grid;place-items:center;box-shadow:0 14px 30px -14px rgba(15,47,39,.4)}
+.stop .node img{width:42px;height:42px}
+.stop h3{font-size:1.5rem;color:var(--forest);margin-bottom:6px}
+.stop p{font-size:.92rem;color:var(--ink-soft);max-width:16em;margin:0 auto}
+@media(max-width:760px){.stops{grid-template-columns:1fr 1fr;row-gap:44px}.route svg{display:none}}
+
+/* closing */
+.closing{position:relative;text-align:center;color:#fff;overflow:hidden;padding:clamp(110px,16vw,200px) 0;background:var(--forest)}
+.closing .bgimg{position:absolute;inset:0;background:url(bowline-assets/panel.webp) center/cover;opacity:.22;filter:saturate(.6)}
+.closing::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(15,47,39,.35),var(--forest) 78%)}
+.closing .wrap{position:relative;z-index:2}
+.closing h2{font-size:clamp(2.4rem,6.5vw,5.6rem);max-width:12em;margin:20px auto 18px}
+.closing h2 em{color:var(--green)}
+.closing .sub{color:rgba(255,255,255,.76);max-width:30em;margin:0 auto}
+.closing .big{display:inline-block;margin-top:38px;font-family:Fraunces,Georgia,serif;font-size:clamp(2.2rem,6vw,4.4rem);text-decoration:none;color:var(--green);border-bottom:2px solid rgba(79,191,107,.5);padding-bottom:6px;transition:color .3s,border-color .3s}
+.closing .big:hover{color:#fff;border-color:#fff}
+.closing .note{margin-top:26px;color:rgba(255,255,255,.65);font-size:.92rem}
+.knotlogo{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:#fff;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+footer{background:#0a211b;color:#8fa79f;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none;margin-right:18px}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.route path{stroke-dashoffset:0}.spot span{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><img src="bowline-assets/icon.png" alt="">Bowline Health</a>
+  <div class="links">
+    <a href="#">About</a><a href="#">Recovery Coaching</a><a href="#services">Programs &amp; Services</a><a href="#">Contact</a>
+    <a class="pill" href="tel:7806666223">Call (780) 666-6223</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="stage">
+    <img src="bowline-assets/hero.webp" alt="A recovery coach rests a hand on a participant's shoulder">
+    <div class="spot" aria-hidden="true"><i></i><i></i><i></i><span>This is what coaching feels like</span></div>
+  </div>
+  <div class="wrap">
+    <span class="eyebrow rv">Innovative Recovery-Oriented Services</span>
+    <h1 class="rv d1">Someone <em>beside</em> you, every step.</h1>
+    <p class="lead rv d2">In-person and virtual recovery coaching for people living with addiction, so support is there when you need it, without unnecessary delays.</p>
+    <div class="cta-row rv d3">
+      <a class="btn primary" href="tel:7806666223">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Contact a Recovery Coach</a>
+      <a class="btn ghost" href="#">About Us</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true">Scroll</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Supported</span><b>●</b><span>Steady</span><b>●</b><span>Understood</span><b>●</b><span>Hopeful</span><b>●</b><span>Never alone</span><b>●</b>
+  <span>Supported</span><b>●</b><span>Steady</span><b>●</b><span>Understood</span><b>●</b><span>Hopeful</span><b>●</b><span>Never alone</span><b>●</b>
+  <span>Supported</span><b>●</b><span>Steady</span><b>●</b><span>Understood</span><b>●</b><span>Hopeful</span><b>●</b><span>Never alone</span><b>●</b>
+  <span>Supported</span><b>●</b><span>Steady</span><b>●</b><span>Understood</span><b>●</b><span>Hopeful</span><b>●</b><span>Never alone</span><b>●</b>
+</div></div>
+
+<section class="statement">
+  <div class="wrap">
+    <span class="eyebrow rv">What recovery coaching feels like</span>
+    <h2 class="rv d1">Lighter. Steadier. <em>Less alone.</em></h2>
+    <p class="rv d2">Personalized recovery coaching gives you the tools and support for sustainable recovery, from people who have walked the road themselves.</p>
+    <div class="feel-row">
+      <div class="feel rv"><h3>Supported</h3><p>Someone in your corner, one-on-one or with peers.</p></div>
+      <div class="feel rv d1"><h3>Steady</h3><p>A wellness plan that turns big goals into next steps.</p></div>
+      <div class="feel rv d2"><h3>Understood</h3><p>Coaches with lived experience of addiction and recovery.</p></div>
+      <div class="feel rv d3"><h3>Hopeful</h3><p>Progress you can see, revisited every 30 days.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="lived">
+  <div class="wrap">
+    <div class="imgcol rv">
+      <div class="arch"><img id="par" src="bowline-assets/panel.webp" alt="A smiling recovery coach hands paperwork across a desk to a participant"></div>
+      <div class="badge"><i></i><div><b>Welcome</b>Come as you are</div></div>
+      <svg class="ring-deco" viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs><circle cx="75" cy="75" r="75" fill="#4fbf6b"/><text font-family="Inter" font-size="11.5" letter-spacing="3.2" fill="#0f2f27" font-weight="600"><textPath href="#c">LIVED EXPERIENCE · RECOVERY COACHING · </textPath></text></svg>
+    </div>
+    <div>
+      <span class="eyebrow rv">How a Recovery Coach Professional can help</span>
+      <blockquote class="rv d1">Few people know recovery like we do, <em>because we’ve lived it.</em></blockquote>
+      <p class="rv d2">Our coaches bring direct experience with addiction and recovery. It’s at the heart of our participant-centred approach.</p>
+      <a class="btn rv d3" href="#">Meet Our Coaches</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="eyebrow rv">Our Programs &amp; Services</span>
+    <h2 class="rv d1">Support shaped around <em class="serif" style="color:var(--green)">you</em></h2>
+    <p class="sub rv d2">Comprehensive, compassionate support for people navigating addiction and recovery.</p>
+    <div class="svc-wrap rv">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel" aria-live="polite"><div class="num" id="pn">01</div><div id="pc" class="anim"><h3></h3><p></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reach">
+  <div class="wrap">
+    <span class="eyebrow rv">Wherever you are</span>
+    <h2 class="rv d1">Connected across Alberta, one conversation at a time</h2>
+    <p class="sub rv d2">Virtual support from home or any safe place, plus welcoming in-person centres.</p>
+    <div class="route rv" id="route">
+      <svg viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M125 40C250 -10 320 90 375 40S500 -10 625 40 750 90 875 40" fill="none" stroke="#4fbf6b" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="stops">
+        <div class="stop"><div class="node"><img src="bowline-assets/icon.png" alt=""></div><h3>Virtual</h3><p>Navigation Centre in Calgary, serving individuals across Alberta</p></div>
+        <div class="stop"><div class="node"><img src="bowline-assets/icon.png" alt=""></div><h3>Calgary</h3><p>In-person Navigation Centre</p></div>
+        <div class="stop"><div class="node"><img src="bowline-assets/icon.png" alt=""></div><h3>Edmonton</h3><p>In-person Navigation Centre</p></div>
+        <div class="stop"><div class="node"><img src="bowline-assets/icon.png" alt=""></div><h3>Red Deer</h3><p>Recovery Support Centre</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="bgimg"></div>
+  <div class="wrap">
+    <img class="knotlogo rv" src="bowline-assets/icon.png" alt="">
+    <span class="eyebrow rv d1">Empowering participants through personalized recovery coaching</span>
+    <h2 class="rv d2">Reach out. We’ll <em>hold the other end</em> of the rope.</h2>
+    <p class="sub rv d3">Never more than a phone call or message away.</p>
+    <a class="big rv d3" href="tel:7806666223">(780) 666-6223</a>
+    <p class="note">Prefer to write? <a href="#">Complete our intake form</a> or email info@bowlinehealth.ca</p>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div>Bowline Health © 2026 All Rights Reserved</div>
+  <div><a href="#">Contact</a><a href="#">Intake Form</a><a href="#">Careers</a></div>
+  <div>(780) 666-6223 · info@bowlinehealth.ca</div>
+</div></footer>
+
+<script>
+const S=[
+ ["Individual coaching","One-on-one support, tailored to your individual recovery needs. Your coach helps you build a recovery wellness plan."],
+ ["Group coaching","Peer support groups where shared experience becomes mutual support."],
+ ["Resource navigation","Coaches help match you to the recovery system’s processes and programs, so you’re never navigating alone."],
+ ["Recovery wellness plan","Plans that cover immediate and long-term goals across each category of recovery wellness."],
+ ["Recovery capital assessment","The Recovery Capital Index measures personal, social and cultural capital. Reassess every 30 days and watch it grow."],
+ ["Recovery coach training","Certification through Recovery Coach Academy of Canada and Recovery Training Institute of Alberta, for aspiring recovery coaches."]
+];
+const tabs=document.getElementById('tabs'),pc=document.getElementById('pc'),pn=document.getElementById('pn');
+function pick(i){
+  [...tabs.children].forEach((t,j)=>t.setAttribute('aria-selected',j===i));
+  pc.classList.remove('anim');void pc.offsetWidth;pc.classList.add('anim');
+  pc.querySelector('h3').textContent=S[i][0];pc.querySelector('p').textContent=S[i][1];
+  pn.textContent='0'+(i+1);
+}
+S.forEach((s,i)=>{const b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');
+  b.innerHTML='<small>0'+(i+1)+'</small>'+s[0];b.onclick=b.onmouseenter=()=>pick(i);b.onfocus=()=>pick(i);tabs.appendChild(b)});
+pick(0);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const nav=document.getElementById('nav'),par=document.getElementById('par'),arch=par.parentElement;
+function onScroll(){
+  nav.classList.toggle('solid',scrollY>60);
+  const r=arch.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;
+  par.style.transform='translateX(-50%) scale(1.25) translateY('+(p*-40)+'px)';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

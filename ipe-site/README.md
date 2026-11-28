@@ -12,12 +12,16 @@ Single-file static homepage for the Institute for the Psychology of Eating. Open
 - Graduate names marquee, free-series and podcast panels, FAQ, final CTA
 - Respects `prefers-reduced-motion`; mobile swaps the pinned scroll for a swipe carousel
 
-## Content notes (all facts from public pages on psychologyofeating.com)
-Client to confirm or supply:
-- Testimonial quotes (cards tagged "Draft: add quote")
-- Marc David portrait (abstract placeholder in place)
-- Accreditation / CE approving body (not stated publicly, so no claim made)
-- Exact graduate count, next cohort dates, payment plan terms
+## Content notes
+All facts and assets come from public pages on psychologyofeating.com. Images are copied into `img/` for this concept; host the originals properly in production.
+
+Filled in from the live site: six real graduate quotes (verbatim), headshots for Shavit Sachs, Shireen Al-Mutawa and Florence Gillet, Marc David's photo, the IPE seal logo, the "90% of class hours taught by Marc" stat, 6-8 hours/week, recorded live classes, optional business module at no extra cost, advisor consult calls, and honest FAQ answers on background, CE credit and licensing.
+
+Still for the client to confirm or supply:
+- Photos for graduates shown with initials (Aliaa Abdel Moneim, Leah Apel, Xiomara Arias)
+- Christina Daidone's quote: their site attributes the same quote to "Christina Ruppnig," so it was left out until verified
+- Accreditation: no accrediting body is named publicly, so none is claimed
+- Next cohort dates and payment-plan amounts (not published)
 - Press names come from Marc's About page; confirm usage rights
-- Short topic descriptions in "On the menu" and the flip-card reframes are new copy; client should approve
-- Public figures that conflict (230 vs 250 course hours; 35 vs 40+ years of practice) were left out
+- Short topic descriptions in "On the menu" and the flip-card reframes are new copy and need approval
+- Conflicting public figures (230 vs 250 course hours; 35 vs 40+ years of practice) were left out

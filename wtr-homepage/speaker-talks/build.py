@@ -43,7 +43,7 @@ TALKS = [
                "Learn a practical way to ask for and accept support without losing what makes them strong"],
          mail="Nobody's Coming"),
     dict(f="story", tag="Storytelling Keynote", title="When the Red Light Turns Off",
-         sub="What 20 Years Inside Hollywood Taught Me About Reinvention, Performance and Identity",
+         sub="What 25 Years Inside Hollywood Taught Me About Reinvention, Performance and Identity",
          ideal="Opening and closing keynotes, creative industries, any audience that needs a story first",
          talk=["Jody's first job at CNN was feeding scripts to anchors, and he watched them flip the switch the second the red light came on. He spent two decades learning that switch himself, working with Netflix, HBO, Disney and Marvel and hearing his own songs fill theaters.",
                "Then his father died suddenly, and grief turned the performance off. This keynote follows what twenty years of performing and winning really taught him: identity is what remains when the red light turns off."],

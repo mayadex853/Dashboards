@@ -75,13 +75,11 @@ Product fields: `slug` (unique, lowercase-hyphens), `title` (short display name)
 `price`, `blurb` (1 to 2 sentence pitch), `category` (`life-admin`, `kids` or `new-parents`), `group` (sub-heading
 within the category), `featured` (`true` shows it on the homepage), `image`, `url`.
 
-### IMPORTANT: add direct Etsy listing URLs
+### Listing URLs
 
-Etsy's CSV export doesn't include listing URLs, so every product's `url` is currently empty. Until you fill them in,
-each "Shop on Etsy" button goes to a search for that product inside your shop
-(`etsy.com/shop/ReadyAndDone?search_query=...`). That works, but a **direct link converts better** (one click to the
-listing instead of two). For each listing, open it on Etsy, copy the address-bar URL and paste it into that product's
-`"url"` field, e.g. `"https://www.etsy.com/listing/1234567890/home-management-binder"`.
+Each product's `url` is its direct Etsy listing link (`https://www.etsy.com/listing/<id>`). Etsy's CSV export
+doesn't include listing IDs, so for **new** products paste the URL from the listing page into `"url"`. If `url` is
+left empty, the button falls back to a search inside the shop.
 
 ## Email signup
 

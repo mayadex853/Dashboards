@@ -1,0 +1,31 @@
+---
+import { site } from '../config';
+import { categories } from '../lib/categories';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>{site.name}</h4>
+        <p>{site.tagline}.<br />{site.motto}</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          {categories.map((c) => <li><a href={`/shop/#${c.slug}`}>{c.name}</a></li>)}
+          <li><a href={site.etsyShop} target="_blank" rel="noopener">Our Etsy shop ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact &amp; email signup</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© {year} {site.name}. All products are digital downloads sold through Etsy; nothing ships. Purchases and downloads happen on Etsy.</p>
+  </div>
+</footer>

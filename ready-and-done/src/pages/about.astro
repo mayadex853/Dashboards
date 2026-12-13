@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import { site } from '../config';
+---
+<Base
+  rawTitle
+  title="About Ready and Done | Practical Printables for Busy Homes"
+  description="Ready and Done makes practical, no-fluff printables that help busy parents run their homes: cleaning, meals, clutter, money, kids' routines and emergency info."
+>
+  <div class="wrap narrow">
+    <section class="hero" style="padding-bottom:20px">
+      <p class="eyebrow">About</p>
+      <h1>Printables that actually get used</h1>
+    </section>
+    <div class="prose">
+      <p>
+        Running a household is a full-time job nobody hired you for. Dinner, laundry, school forms, birthday parties,
+        bills, the pile on the counter. Most of it isn't hard. It's just <em>a lot</em>, and it all lives in your head.
+      </p>
+      <p>
+        <strong>Ready and Done</strong> makes practical printables that take the figuring-out off your plate. Every one
+        starts with a real problem ("what's for dinner?", "where do I even start cleaning?", "where's the insurance
+        info if something happens?") and ends with something you can print and use the same day.
+      </p>
+      <h2>What we believe</h2>
+      <ul>
+        <li><strong>Useful beats pretty.</strong> Clean pages, clear instructions, nothing you have to decode.</li>
+        <li><strong>Realistic beats perfect.</strong> Routines built for days when the kid is sick and practice runs late.</li>
+        <li><strong>Done beats planned.</strong> If a printable makes you feel behind, it's the wrong printable.</li>
+      </ul>
+      <h2>How it works</h2>
+      <p>
+        Everything is a digital download sold through our <a href={site.etsyShop} target="_blank" rel="noopener">Etsy shop</a>.
+        Pick a printable on the <a href="/shop/">shop page</a>, buy it on Etsy, download the PDF, print it at home, and
+        you're set. Nothing ships and there's nothing to wait for.
+      </p>
+      <p>
+        New here? The <a href="/blog/home-management-binder-setup/">home management binder guide</a> is the best place to start.
+      </p>
+      <p><a class="btn" href="/shop/">Browse the printables</a></p>
+    </div>
+    <section class="block"><EmailSignup id="about-signup" /></section>
+  </div>
+</Base>

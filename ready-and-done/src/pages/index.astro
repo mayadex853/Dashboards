@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import { categories } from '../lib/categories';
+import { featured, products, bySlug, productImage } from '../lib/products';
+import { site } from '../config';
+
+const counts = Object.fromEntries(categories.map((c) => [c.slug, products.filter((p) => p.category === c.slug).length]));
+const feat = featured().slice(0, 6);
+const heroTiles = ['home-management-binder', '15-minute-cleaning-routine-printable', '30-day-declutter-challenge', 'family-emergency-binder'].map((s) => bySlug(s)!).filter(Boolean);
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.pubDate - +a.data.pubDate).slice(0, 3);
+---
+<Base
+  rawTitle
+  title="Household Printables for Busy Moms | Ready and Done"
+  description="Practical printables for home and family: home management binders, cleaning schedules, meal plans, declutter challenges and more. Instant download on Etsy."
+>
+  <section class="hero has-art">
+    <div class="wrap">
+      <div>
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>Less figuring it out. More getting it done.</h1>
+      <p class="lede">
+        Ready-to-print systems for the stuff that eats your week: cleaning, dinner, clutter, money, kids' routines and
+        emergency info. No fluff, no pretty-but-useless pages. Print it and use it tonight.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="/shop/">Browse all printables</a>
+        <a class="btn btn-ghost" href="/blog/home-management-binder-setup/">How to set up a home binder</a>
+      </div>
+      <ul class="ticks">
+        <li>Instant digital download</li>
+        <li>Print at home</li>
+        <li>Made for busy households</li>
+      </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        {heroTiles.map((p) => <div class="tile"><Image src={productImage(p)!} alt="" widths={[300, 480]} sizes="240px" loading="eager" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="cats-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="cats-h">Start with what's driving you nuts</h2>
+        <p>{products.length} printables, grouped by the job they do.</p>
+      </div>
+      <div class="cat-grid">
+        {categories.map((c) => (
+          <a class="cat" href={`/shop/#${c.slug}`}>
+            <h3>{c.name}</h3>
+            <p>{c.short}</p>
+            <span class="more">{counts[c.slug]} printables →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="feat-h">Best places to start</h2>
+        <a href="/shop/">See everything →</a>
+      </div>
+      <div class="grid">
+        {feat.map((p, i) => <ProductCard product={p} eager={i < 3} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" aria-labelledby="blog-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="blog-h">Straight-talk guides</h2>
+        <a href="/blog/">All articles →</a>
+      </div>
+      <div class="post-list three">
+        {posts.map((post) => {
+          const hero = bySlug(post.data.products[0]);
+          const img = hero && productImage(hero);
+          return (
+            <article class="post-card">
+              {img && <div class="thumb"><Image src={img} alt={post.data.heroAlt ?? `${hero!.title} printable`} widths={[400, 640]} sizes="(min-width: 980px) 360px, 92vw" loading="lazy" /></div>}
+              <div class="body">
+                <h3><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap narrow">
+      <EmailSignup id="home-signup" />
+    </div>
+  </section>
+</Base>

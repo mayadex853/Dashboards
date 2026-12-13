@@ -1,0 +1,35 @@
+---
+import { site } from '../config';
+interface Props { heading?: string; text?: string; id?: string }
+const {
+  heading = 'Get the no-fluff home organizing emails',
+  text = 'Practical ideas for running a household, plus a heads-up when new printables go live. Short, useful, and easy to unsubscribe from.',
+  id = 'signup',
+} = Astro.props;
+const { action, emailField, extraFields } = site.emailForm;
+---
+<section class="signup" aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`}>{heading}</h2>
+  <p>{text}</p>
+  <form method="post" action={action || undefined} data-configured={action ? 'true' : 'false'} data-etsy={site.etsyShop}>
+    <label class="sr-only" for={`${id}-email`}>Email address</label>
+    <input id={`${id}-email`} type="email" name={emailField} placeholder="you@example.com" autocomplete="email" required />
+    {Object.entries(extraFields).map(([k, v]) => <input type="hidden" name={k} value={v} />)}
+    <button class="btn" type="submit">Send me the emails</button>
+  </form>
+  <p class="status" role="status" aria-live="polite"></p>
+  <p class="fine">No spam. Unsubscribe any time.</p>
+</section>
+
+<script>
+  // Until an email provider is connected (see README), don't pretend to collect addresses.
+  document.querySelectorAll<HTMLFormElement>('.signup form[data-configured="false"]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.parentElement?.querySelector('.status');
+      if (status) {
+        status.innerHTML = `Email signup isn't live yet. In the meantime, follow us on <a href="${form.dataset.etsy}" target="_blank" rel="noopener">Etsy</a>.`;
+      }
+    });
+  });
+</script>

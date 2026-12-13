@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import { etsyUrl, price, productImage, type Product } from '../lib/products';
+
+interface Props { product: Product; eager?: boolean }
+const { product: p, eager = false } = Astro.props;
+const img = productImage(p);
+const href = etsyUrl(p);
+---
+<article class="card" id={p.slug}>
+  {img && (
+    <a class="thumb" href={href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+      <Image src={img} alt={`${p.title} printable`} widths={[360, 540, 720]} sizes="(min-width: 980px) 340px, (min-width: 640px) 45vw, 92vw" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </a>
+  )}
+  <div class="body">
+    <h3><a href={href} target="_blank" rel="noopener">{p.title}</a></h3>
+    <p>{p.blurb}</p>
+    <div class="foot">
+      <span class="price">{price(p)}</span>
+      <a class="btn btn-sm" href={href} target="_blank" rel="noopener" aria-label={`Shop ${p.title} on Etsy (opens in a new tab)`}>Shop on Etsy ↗</a>
+    </div>
+  </div>
+</article>

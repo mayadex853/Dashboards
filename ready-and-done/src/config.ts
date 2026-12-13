@@ -10,7 +10,7 @@ export const site = {
   // Email signup: paste the form action URL from your email provider (Kit, Mailchimp, Buttondown, etc.).
   // The form POSTs the email in a field named `emailField`. Leave action '' until a provider is connected.
   emailForm: {
-    action: '',
+    action: 'https://app.kit.com/forms/10328194/subscriptions',
     emailField: 'email_address', // Kit: email_address, Mailchimp: EMAIL, Buttondown: email
     extraFields: {} as Record<string, string>, // hidden fields some providers need
   },

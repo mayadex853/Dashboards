@@ -83,8 +83,9 @@ left empty, the button falls back to a search inside the shop.
 
 ## Email signup
 
-The signup forms are built but **not connected to a provider yet**. Until they are, the form tells visitors signup
-isn't live. Don't launch publicly without connecting one:
+The signup forms post to **Kit** (form ID 10328194, set in `src/config.ts`). In Kit, the form's Settings, General
+tab should be set to "Redirect to an external page" with `https://readyanddone.co/thanks/`. To switch providers or
+forms:
 
 1. Create a form at your provider (Kit, Mailchimp, Buttondown, etc.) and find its **form action URL** (in the
    provider's "embed / HTML form" option).

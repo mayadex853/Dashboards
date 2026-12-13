@@ -107,5 +107,19 @@ After launch: add the site in **Google Search Console** (verify the domain via D
 
 ## Deploy and domain
 
-Hosted on Vercel as a static site (build command `npm run build`, output `dist`, root directory `ready-and-done`
-if it lives in a monorepo). See the DNS records section in the project handoff notes for the GoDaddy settings.
+Hosted on Vercel (project `ready-and-done`, root directory `ready-and-done`, framework Astro). Every push to `main`
+deploys automatically.
+
+### GoDaddy DNS records for readyanddone.co
+
+In GoDaddy: My Products, the domain, **DNS**. Leave nameservers and any MX/TXT (email) records alone.
+
+| Type | Name | Value | TTL |
+|---|---|---|---|
+| A | `@` | `216.198.79.1` | 600 |
+| A | `@` | `64.29.17.1` | 600 |
+| CNAME | `www` | `691826bdceb8c28c.vercel-dns-017.com` | 1 hour |
+
+Delete or edit the existing `A @ "Parked"` record and the existing `CNAME www` (currently pointing at `@`) so
+there is only one record per name. `www.readyanddone.co` redirects to `readyanddone.co`. Vercel issues the HTTPS
+certificate automatically once DNS resolves (minutes to an hour or two).

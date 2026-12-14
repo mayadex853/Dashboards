@@ -6,7 +6,7 @@ export const site = {
   motto: 'Less figuring it out. More getting it done.',
   etsyShop: 'https://www.etsy.com/shop/ReadyAndDone',
   // Optional public contact email. Leave '' to hide it and send people to Etsy messages.
-  contactEmail: '',
+  contactEmail: 'hello@readyanddone.co',
   // Email signup: paste the form action URL from your email provider (Kit, Mailchimp, Buttondown, etc.).
   // The form POSTs the email in a field named `emailField`. Leave action '' until a provider is connected.
   emailForm: {

@@ -6,6 +6,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
 import FreebieSignup from '../../components/FreebieSignup.astro';
 import { bySlug, productImage } from '../../lib/products';
+import { freebieBySlug } from '../../lib/freebies';
 import { site } from '../../config';
 
 export async function getStaticPaths() {
@@ -74,7 +75,7 @@ const ld = [
       </div>
     </section>
 
-    {d.freebie ? <FreebieSignup slug={d.freebie} id="post-signup" /> : <EmailSignup id="post-signup" />}
+    {d.freebie && freebieBySlug(d.freebie) ? <FreebieSignup slug={d.freebie} id="post-signup" /> : <EmailSignup id="post-signup" />}
     <p style="margin-top:28px"><a href="/blog/">← More guides</a> · <a href="/shop/">Browse the shop</a></p>
   </article>
 </Base>

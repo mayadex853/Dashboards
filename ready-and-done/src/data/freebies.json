@@ -24,7 +24,7 @@
     "button": "Send me the free dinner plan",
     "product": "30-day-family-dinner-meal-plan",
     "productPitch": "Liked the week? The 30 Day Family Dinner Meal Plan gives you a full month of dinners so you never start from scratch.",
-    "action": "",
+    "action": "https://app.kit.com/forms/10329022/subscriptions",
     "emailField": "email_address"
   },
   {

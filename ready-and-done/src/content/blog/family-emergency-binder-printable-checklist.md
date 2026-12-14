@@ -7,6 +7,7 @@ keyword: "emergency binder printable"
 products:
   - family-emergency-binder
   - home-management-binder
+freebie: family-weekly-reset
 heroAlt: "Family Emergency Binder printable and fillable PDF"
 ---
 

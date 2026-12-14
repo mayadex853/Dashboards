@@ -8,6 +8,7 @@ products:
   - home-management-binder
   - family-emergency-binder
   - paycheck-budget-planner
+freebie: family-weekly-reset
 heroAlt: "Home Management Binder printable pages for cleaning, meal planning, declutter, budget and emergency info"
 ---
 

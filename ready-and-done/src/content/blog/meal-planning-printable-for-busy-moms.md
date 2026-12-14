@@ -8,6 +8,7 @@ products:
   - 30-day-family-dinner-meal-plan
   - whats-for-dinner-21-easy-quick-dinner-recipes
   - gluten-free-family-dinner-meal-plan
+freebie: one-week-of-easy-dinners
 heroAlt: "30 Days of No-Think Family Dinners printable meal plan"
 ---
 

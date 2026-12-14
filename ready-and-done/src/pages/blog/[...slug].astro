@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
+import FreebieSignup from '../../components/FreebieSignup.astro';
 import { bySlug, productImage } from '../../lib/products';
 import { site } from '../../config';
 
@@ -73,7 +74,7 @@ const ld = [
       </div>
     </section>
 
-    <EmailSignup id="post-signup" />
+    {d.freebie ? <FreebieSignup slug={d.freebie} id="post-signup" /> : <EmailSignup id="post-signup" />}
     <p style="margin-top:28px"><a href="/blog/">← More guides</a> · <a href="/shop/">Browse the shop</a></p>
   </article>
 </Base>

@@ -7,6 +7,7 @@ keyword: "declutter challenge printable"
 products:
   - 30-day-declutter-challenge
   - home-reset-bundle
+freebie: 15-minute-home-reset
 heroAlt: "30-Day Declutter Without Overwhelm printable workbook"
 ---
 

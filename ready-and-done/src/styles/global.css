@@ -162,3 +162,13 @@ section.block.alt { background: var(--soft); }
   .hero { padding: 80px 0 64px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Freebies */
+.lead { font-size: 1.15rem; color: var(--muted, #44514f); max-width: 60ch; }
+.freebie-box { display: grid; gap: 20px; align-items: center; margin: 2em 0; }
+.freebie-thumb { display: block; border-radius: 10px; overflow: hidden; max-width: 220px; }
+.freebie-thumb img { width: 100%; height: auto; display: block; }
+@media (min-width: 640px) { .freebie-box { grid-template-columns: 200px 1fr; } }
+.freebie-box form { max-width: none; }
+.freebie-box form, .freebie-box form .btn { flex-direction: column; }
+@media (min-width: 640px) { .freebie-box form { flex-direction: column; } }

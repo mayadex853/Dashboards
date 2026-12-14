@@ -7,6 +7,7 @@ keyword: "cleaning schedule printable"
 products:
   - 15-minute-cleaning-routine-printable
   - home-reset-bundle
+freebie: 15-minute-home-reset
 heroAlt: "15-Minute House Reset cleaning routine printable with weekly schedule and room-by-room checklists"
 ---
 

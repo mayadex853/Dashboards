@@ -122,3 +122,11 @@ In GoDaddy: My Products, the domain, **DNS**. Leave nameservers and any MX/TXT (
 Delete or edit the existing `A @ "Parked"` record and the existing `CNAME www` (currently pointing at `@`) so
 there is only one record per name. `www.readyanddone.co` redirects to `readyanddone.co`. Vercel issues the HTTPS
 certificate automatically once DNS resolves (minutes to an hour or two).
+
+## Free printables (lead magnets)
+
+Each freebie lives in `src/data/freebies.json` (title, intro, linked paid product, Kit form `action`) with its cover image at `src/assets/freebies/<slug>.webp`. Pages are generated automatically at `/free/<slug>/`.
+
+- To go live, paste each freebie's Kit form action URL (`https://app.kit.com/forms/<id>/subscriptions`) into its `action` field.
+- To show a freebie box under a blog post, add `freebie: <slug>` to the post's front matter. Posts without it show the general signup box.
+- The homepage and Contact page keep the general signup box.

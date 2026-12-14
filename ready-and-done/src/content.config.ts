@@ -13,6 +13,8 @@ const blog = defineCollection({
     // Product slugs (from src/data/products.json) to feature as "Shop on Etsy" cards under the post.
     // The first one's image is used as the post hero image.
     products: z.array(z.string()).min(1),
+    // Optional freebie slug (from src/data/freebies.json). Shows that freebie's signup box instead of the general one.
+    freebie: z.string().optional(),
     heroAlt: z.string().optional(),
     draft: z.boolean().default(false),
   }),

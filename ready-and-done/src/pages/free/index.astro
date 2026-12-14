@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { freebies, freebieImage } from '../../lib/freebies';
+---
+<Base title="Free Printables for Busy Moms" description="Free household printables from Ready and Done: a 15-minute home reset, a week of easy dinners and a family weekly planner. Instant download.">
+  <div class="wrap">
+    <h1>Free printables</h1>
+    <p class="lead">Practical, print-at-home freebies for busy moms. Pick one and it lands in your inbox.</p>
+    <div class="grid">
+      {freebies.map((f) => {
+        const img = freebieImage(f);
+        return (
+          <article class="card">
+            {img && <a class="thumb" href={`/free/${f.slug}/`}><Image src={img} alt={`${f.title} free printable`} widths={[400, 800]} sizes="(min-width: 780px) 360px, 92vw" /></a>}
+            <div class="body">
+              <h3><a href={`/free/${f.slug}/`}>{f.title}</a></h3>
+              <p>{f.subtitle}</p>
+              <a class="btn" href={`/free/${f.slug}/`}>Get it free</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</Base>

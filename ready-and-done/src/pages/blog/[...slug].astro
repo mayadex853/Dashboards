@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
+import FreebieSignup from '../../components/FreebieSignup.astro';
+import { bySlug, productImage } from '../../lib/products';
+import { freebieBySlug } from '../../lib/freebies';
+import { site } from '../../config';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const related = d.products.map((s) => bySlug(s)).filter((p): p is NonNullable<typeof p> => !!p);
+const hero = related[0];
+const heroImg = hero && productImage(hero);
+const url = `${site.url}/blog/${post.id}/`;
+const fmt = (x: Date) => x.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.pubDate.toISOString(),
+    dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+    mainEntityOfPage: url,
+    image: heroImg ? new URL(heroImg.src, site.url).href : new URL('/og-default.png', site.url).href,
+    author: { '@type': 'Organization', name: site.name },
+    publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', site.url).href } },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${site.url}/blog/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base
+  title={d.metaTitle ?? d.title}
+  rawTitle={!!d.metaTitle}
+  description={d.description}
+  type="article"
+  publishedTime={d.pubDate.toISOString()}
+  modifiedTime={(d.updatedDate ?? d.pubDate).toISOString()}
+  jsonLd={ld}
+>
+  <article class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a></nav>
+    <h1>{d.title}</h1>
+    <p class="meta">Published {fmt(d.pubDate)}{d.updatedDate && <> · Updated {fmt(d.updatedDate)}</>}</p>
+    {heroImg && (
+      <div class="post-hero">
+        <Image src={heroImg} alt={d.heroAlt ?? `${hero!.title} printable preview`} widths={[640, 900, 1200]} sizes="(min-width: 780px) 740px, 92vw" loading="eager" />
+      </div>
+    )}
+    <div class="prose"><Content /></div>
+
+    <section class="callout" aria-labelledby="feat-h">
+      <h2 id="feat-h">Get the printables mentioned in this guide</h2>
+      <p>Instant digital downloads on Etsy. Print at home and start today.</p>
+      <div class="grid" style="grid-template-columns:1fr">
+        {related.map((p) => <ProductCard product={p} />)}
+      </div>
+    </section>
+
+    {d.freebie && freebieBySlug(d.freebie) ? <FreebieSignup slug={d.freebie} id="post-signup" /> : <EmailSignup id="post-signup" />}
+    <p style="margin-top:28px"><a href="/blog/">← More guides</a> · <a href="/shop/">Browse the shop</a></p>
+  </article>
+</Base>

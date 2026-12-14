@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import EmailSignup from '../../components/EmailSignup.astro';
+import { bySlug, productImage } from '../../lib/products';
+import { site } from '../../config';
+
+const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => +b.data.pubDate - +a.data.pubDate);
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: `${site.name} Blog`,
+    url: `${site.url}/blog/`,
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: `${site.url}/blog/${p.id}/`, datePublished: p.data.pubDate.toISOString() })),
+  },
+];
+---
+<Base
+  title="Household Organization Guides"
+  description="Practical, no-fluff guides to running a household: home management binders, cleaning schedules, meal planning, decluttering and emergency prep for busy moms."
+  jsonLd={ld}
+>
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:24px">
+      <p class="eyebrow">The blog</p>
+      <h1>Run your house without the overwhelm</h1>
+      <p class="lede">Practical guides on household organization, meal planning, cleaning, decluttering and getting your family's info in one place.</p>
+    </section>
+    <div class="post-list">
+      {posts.map((post) => {
+        const hero = bySlug(post.data.products[0]);
+        const img = hero && productImage(hero);
+        return (
+          <article class="post-card">
+            {img && <a class="thumb" href={`/blog/${post.id}/`} tabindex="-1" aria-hidden="true"><Image src={img} alt={`${hero!.title} printable`} widths={[420, 640, 900]} sizes="(min-width: 640px) 48vw, 92vw" loading="lazy" /></a>}
+            <div class="body">
+              <p class="meta">{fmt(post.data.pubDate)}</p>
+              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+              <p>{post.data.description}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <section class="block narrow" style="margin:0 auto"><EmailSignup id="blog-signup" /></section>
+  </div>
+</Base>

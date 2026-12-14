@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../config';
+import { freebieBySlug, freebieImage } from '../lib/freebies';
+interface Props { slug: string; id?: string }
+const { slug, id = 'freebie' } = Astro.props;
+const f = freebieBySlug(slug);
+if (!f) throw new Error(`Unknown freebie "${slug}" (see src/data/freebies.json)`);
+const img = freebieImage(f);
+---
+<section class="signup freebie-box" aria-labelledby={`${id}-h`}>
+  {img && <a href={`/free/${f.slug}/`} class="freebie-thumb" tabindex="-1" aria-hidden="true"><Image src={img} alt="" width={220} height={220} widths={[220, 440]} sizes="220px" /></a>}
+  <div class="freebie-body">
+    <h2 id={`${id}-h`}>Free printable: {f.title}</h2>
+    <p>{f.subtitle}. Enter your email and we'll send it straight to your inbox.</p>
+    <form method="post" action={f.action || undefined} data-configured={f.action ? 'true' : 'false'} data-etsy={site.etsyShop}>
+      <label class="sr-only" for={`${id}-email`}>Email address</label>
+      <input id={`${id}-email`} type="email" name={f.emailField} placeholder="you@example.com" autocomplete="email" required />
+      <button class="btn" type="submit">{f.button}</button>
+    </form>
+    <p class="status" role="status" aria-live="polite"></p>
+    <p class="fine">No spam. Unsubscribe any time.</p>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.signup form[data-configured="false"]').forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.parentElement?.querySelector('.status');
+      if (status) status.innerHTML = `This freebie isn't live yet. In the meantime, browse our <a href="${form.dataset.etsy}" target="_blank" rel="noopener">Etsy shop</a>.`;
+    });
+  });
+</script>

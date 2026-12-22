@@ -77,7 +77,12 @@ export async function sendEmail({ to, subject, html, attachments = [] }) {
       try {
         detail = JSON.parse(text).error?.message || "";
       } catch {}
-      const hint = res.status === 403 ? " (check that Mail.Send has admin consent in Azure)" : "";
+      const hint =
+        res.status === 403
+          ? " (in Microsoft Entra, open App registrations > TakaSign > API permissions, check Mail.Send is an Application permission and click Grant admin consent; if you added an application access policy, make sure MAIL_FROM's mailbox is in its group)"
+          : res.status === 404
+            ? " (MAIL_FROM's mailbox isn't in the Microsoft 365 tenant set as MS_TENANT_ID)"
+            : "";
       return { sent: false, reason: `Microsoft Graph error ${res.status}: ${detail}${hint}` };
     }
     return { sent: true };

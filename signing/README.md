@@ -40,6 +40,9 @@ You can skip this step at first. The app still works and shows each signing link
 2. **My info & signature**: fill in your details and create your signature and initials.
 3. **Templates**: upload each contract, set its roles (usually *Signee* then *Me*), and place fields.
 
+### 5. Keep the database awake (free)
+Supabase pauses free projects after about a week without activity, which breaks signing links. `vercel.json` adds a free daily Vercel cron that calls `/api/public/health`, which reads the database and storage once a day.
+
 ## Try it locally
 ```bash
 cd signing

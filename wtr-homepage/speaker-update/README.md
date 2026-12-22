@@ -1,4 +1,7 @@
-# /speaker-update
+# /speaker (built as /speaker-update)
+
+Live at wrecktheroom.com/speaker since 2026-12-22 (Kajabi landing page 2152501181, theme 2168760856).
+The previous design moved to /speaker-2026 (page 2151556391, hidden from search engines).
 
 Redesign of wrecktheroom.com/speaker from Manny Wolfe's notes, staged on a hidden page for review.
 

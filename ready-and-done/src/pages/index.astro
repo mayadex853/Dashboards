@@ -7,6 +7,7 @@ import EmailSignup from '../components/EmailSignup.astro';
 import { categories } from '../lib/categories';
 import { featured, products, bySlug, productImage } from '../lib/products';
 import { site } from '../config';
+import { freebies, freebieImage } from '../lib/freebies';
 
 const counts = Object.fromEntries(categories.map((c) => [c.slug, products.filter((p) => p.category === c.slug).length]));
 const feat = featured().slice(0, 6);
@@ -42,6 +43,32 @@ const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) =>
       </div>
     </div>
   </section>
+
+  {freebies.length > 0 && (
+    <section class="block" aria-labelledby="free-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="free-h">Free printables to try first</h2>
+          <a href="/free/">See all freebies →</a>
+        </div>
+        <div class="grid">
+          {freebies.map((f) => {
+            const img = freebieImage(f);
+            return (
+              <article class="card">
+                {img && <a class="thumb" href={`/free/${f.slug}/`}><Image src={img} alt={`${f.title} free printable`} widths={[400, 800]} sizes="(min-width: 780px) 360px, 92vw" /></a>}
+                <div class="body">
+                  <h3><a href={`/free/${f.slug}/`}>{f.title}</a></h3>
+                  <p>{f.subtitle}</p>
+                  <a class="btn" href={`/free/${f.slug}/`}>Get it free</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="block alt" aria-labelledby="cats-h">
     <div class="wrap">

@@ -1,8 +1,10 @@
 ---
 import { site } from '../config';
+import { freebies } from '../lib/freebies';
 const path = Astro.url.pathname;
 const links = [
   { href: '/shop/', label: 'Shop' },
+  ...(freebies.length ? [{ href: '/free/', label: 'Freebies' }] : []),
   { href: '/blog/', label: 'Blog' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },

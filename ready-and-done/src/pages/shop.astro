@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import { grouped, etsyUrl, products, productImage } from '../lib/products';
+import { site } from '../config';
+
+const sections = grouped();
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Printable planners & household printables',
+    url: `${site.url}/shop/`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: products.length,
+      itemListElement: products.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: p.title,
+        url: etsyUrl(p),
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Shop', item: `${site.url}/shop/` },
+    ],
+  },
+];
+---
+<Base
+  title="Household & Family Printables for Busy Moms"
+  description="Browse every Ready and Done printable: home binders, cleaning schedules, meal plans, declutter kits, budget planners and kids' routine charts. Download on Etsy."
+  jsonLd={ld}
+>
+  <div class="wrap">
+    <section class="hero" style="padding-bottom:8px">
+      <p class="eyebrow">The whole shop</p>
+      <h1>Printables for home, family &amp; everyday life</h1>
+      <p class="lede">
+        Every printable here is a digital download from our Etsy shop. Pick one, click through, and you're printing in
+        minutes. Nothing ships.
+      </p>
+      <nav class="shop-nav" aria-label="Shop categories">
+        {sections.map((c) => <a class="chip" href={`#${c.slug}`}>{c.name} ({c.groups.reduce((n, g) => n + g.items.length, 0)})</a>)}
+      </nav>
+    </section>
+
+    {sections.map((c) => (
+      <section class="shop-cat" id={c.slug} aria-labelledby={`${c.slug}-h`}>
+        <h2 id={`${c.slug}-h`}>{c.name}</h2>
+        <p class="cat-intro">{c.short}</p>
+        {c.groups.map((g) => (
+          <div class="shop-group">
+            <h3>{g.name}</h3>
+            <div class="grid">
+              {g.items.map((p) => <ProductCard product={p} />)}
+            </div>
+          </div>
+        ))}
+      </section>
+    ))}
+
+    <section class="block" style="padding-bottom:0">
+      <p style="text-align:center;margin-bottom:28px">
+        Looking for something specific? <a href={site.etsyShop} target="_blank" rel="noopener">Search the full shop on Etsy ↗</a>
+      </p>
+      <div class="narrow" style="margin:0 auto"><EmailSignup id="shop-signup" heading="Don't miss new printables" text="New printables and practical home tips, straight to your inbox. Short and useful." /></div>
+    </section>
+  </div>
+</Base>

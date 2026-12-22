@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import EmailSignup from '../components/EmailSignup.astro';
+import { site } from '../config';
+---
+<Base
+  title="Contact & Email Signup"
+  description="Questions about a Ready and Done printable? Message the shop on Etsy, or join the email list for practical home organizing tips and new-printable announcements."
+>
+  <div class="wrap narrow">
+    <section class="hero" style="padding-bottom:20px">
+      <p class="eyebrow">Contact</p>
+      <h1>Questions? Ask away.</h1>
+      <p class="lede">
+        For anything about an order or a download, message us through Etsy. It's the fastest way to get help because
+        Etsy keeps your order details attached.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href={site.etsyShop} target="_blank" rel="noopener">Message the shop on Etsy ↗</a>
+        {site.contactEmail && <a class="btn btn-ghost" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>}
+      </div>
+    </section>
+    <section class="block"><EmailSignup id="contact-signup" /></section>
+  </div>
+</Base>

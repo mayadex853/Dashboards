@@ -1,5 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap');
-.spu{--bg:#0a0908;--bg2:#121010;--ink:#f3ede2;--mute:#cfc8bb;--dim:#9d968a;--red:#d72626;--red2:#ff4b4b;--line:rgba(243,237,226,.12);--disp:'Anton',Impact,'Arial Narrow',sans-serif;--ser:'Cormorant Garamond',Georgia,serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+.spu{--bg:#0a0908;--bg2:#121010;--ink:#f3ede2;--mute:#cfc8bb;--dim:#9d968a;--red:#d72626;--red2:#d72626;--line:rgba(243,237,226,.12);--disp:'Anton',Impact,'Arial Narrow',sans-serif;--ser:'Cormorant Garamond',Georgia,serif;--body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   background:var(--bg);color:var(--mute);font:400 17px/1.7 var(--body);-webkit-font-smoothing:antialiased;text-align:left;overflow-x:hidden;position:relative}
 .spu *,.spu *::before,.spu *::after{box-sizing:border-box}
 .spu h1,.spu h2,.spu h3,.spu p,.spu ul,.spu ol,.spu figure,.spu blockquote{margin:0;padding:0}
@@ -24,8 +24,8 @@
 .sp-links{display:flex;gap:34px;justify-content:center}
 .sp-links a{font:600 12.5px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#e9e2d5;transition:color .2s}
 .sp-links a:hover{color:var(--red2)}
-.sp-nav-cta{font:700 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#fff !important;border:1px solid rgba(243,237,226,.45);padding:15px 20px;transition:background .2s,border-color .2s}
-.sp-nav-cta:hover{background:var(--red);border-color:var(--red)}
+.sp-nav-cta{font:700 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#fff !important;background:var(--red);border:1px solid var(--red);padding:15px 20px;transition:background .2s,border-color .2s}
+.sp-nav-cta:hover{background:#b81d1d;border-color:#b81d1d}
 
 /* hero */
 .sp-hero{position:relative;min-height:100vh;min-height:max(720px,100svh);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:#050505}
@@ -176,7 +176,7 @@
 .spu .sp-fslot .sp-f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
 .spu .sp-fslot button[type=submit],.spu .sp-fslot .form-btn{width:100% !important;margin-top:10px !important;padding:22px !important;border:0 !important;border-radius:0 !important;cursor:pointer;background:var(--red) !important;color:#fff !important;font:700 13px/1 var(--body) !important;letter-spacing:.24em !important;text-transform:uppercase;transition:background .2s}
 .spu .sp-fslot button[type=submit]:hover{background:#b81d1d !important}
-.spu .sp-fslot .parsley-errors-list{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px;color:#ef5b5b}
+.spu .sp-fslot .parsley-errors-list{list-style:none;margin:6px 0 0;padding:0;font-size:12.5px;color:#d72626}
 .sp-fnote{margin-top:16px !important;font-size:12.5px;color:var(--dim);text-align:center}
 .sp-fallback{text-align:center;padding:40px 0}
 .sp-fallback a{display:inline-block;background:var(--red);color:#fff;padding:20px 28px;font:700 13px/1 var(--body);letter-spacing:.2em;text-transform:uppercase}

@@ -12,7 +12,7 @@
 .sp-eb{font:700 12px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--red2);margin-bottom:22px !important}
 .sp-sec{padding:72px 0;border-top:1px solid var(--line)}
 .sp-sec h2{font-size:clamp(40px,5vw,72px);max-width:900px;margin-bottom:34px}
-.spu .sp-reel-h{font-size:clamp(52px,6.4vw,96px);max-width:none;margin-bottom:30px;letter-spacing:.005em}
+.spu .sp-reel-h{font-size:clamp(40px,4.8vw,72px);max-width:none;margin-bottom:30px;letter-spacing:.005em}
 .sp-reel-h span{color:var(--red)}
 .sp-link{display:inline-flex;gap:8px;align-items:center;font:700 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink) !important;border-bottom:1px solid var(--red);padding-bottom:6px;margin:14px 28px 0 0;transition:color .2s}
 .sp-link:hover{color:var(--red2) !important}
@@ -201,7 +201,7 @@
   .spu{font-size:16px}
   .sp-in{padding:0 20px}
   .sp-sec{padding:52px 0}
-  .spu .sp-reel-h{font-size:clamp(44px,12vw,56px);margin-bottom:22px}
+  .spu .sp-reel-h{font-size:clamp(38px,10vw,46px);margin-bottom:22px}
   .sp-nav-row{display:flex;height:64px;padding:0 16px;gap:12px}
   .sp-logo img{width:104px}
   .sp-links{position:fixed;left:0;right:0;bottom:0;z-index:999;justify-content:space-around;gap:0;background:rgba(10,9,8,.96);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}

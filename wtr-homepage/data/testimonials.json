@@ -24,6 +24,18 @@
     "image": "https://cdn.jsdelivr.net/gh/mayadex853/Dashboards@0ad285eb6938e057ff6214c65d1eb13c413cbd2d/wtr-homepage/media/chelsea-n-poster.jpg"
   },
   {
+    "name": "Jen H.",
+    "role": "Entrepreneur",
+    "group": "client",
+    "quote": "I've always been a pretty confident person, and I'm proud of my accomplishments. But over the last couple of years, when I thought about what was next for me, I had to admit I was stuck. When Jody worked through the lessons with me, I always felt like he was truly listening, trying to get to the root and help me honor my best self. I have a better sense of how getting stuck came to be, and a new, more confident version of me has emerged.",
+    "video": {
+      "host": "file",
+      "id": "https://cdn.jsdelivr.net/gh/mayadex853/Dashboards@eac4eff66e8336e7ea5d29661c3c5b0bc9033f49/wtr-homepage/media/jen-h-testimonial.mp4",
+      "shape": "tall"
+    },
+    "image": "https://cdn.jsdelivr.net/gh/mayadex853/Dashboards@eac4eff66e8336e7ea5d29661c3c5b0bc9033f49/wtr-homepage/media/jen-h-poster.jpg"
+  },
+  {
     "name": "Christy B.",
     "role": "Realtor and business owner",
     "group": "client",

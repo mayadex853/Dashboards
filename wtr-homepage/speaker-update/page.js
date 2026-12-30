@@ -56,7 +56,8 @@ function spuInit(root){
 
   /* click-to-play videos */
   root.addEventListener('click',function(e){
-    var v=e.target.closest('.sp-vid');if(!v||v.querySelector('iframe'))return;
+    var v=e.target.closest('.sp-vid');if(!v||v.querySelector('iframe,video'))return;
+    if(v.dataset.mp4){var m=document.createElement('video');m.src=v.dataset.mp4;m.controls=true;m.autoplay=true;m.playsInline=true;m.setAttribute('playsinline','');v.appendChild(m);m.play&&m.play().catch(function(){});return;}
     var src=v.dataset.vimeo?'https://player.vimeo.com/video/'+v.dataset.vimeo+'?autoplay=1&badge=0&autopause=0&title=0&byline=0&portrait=0&color=d72626'
       :'https://fast.wistia.net/embed/iframe/'+v.dataset.wistia+'?autoPlay=true&playerColor=d72626';
     var f=document.createElement('iframe');

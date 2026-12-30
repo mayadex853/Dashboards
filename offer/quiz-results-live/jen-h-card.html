@@ -1,0 +1,10 @@
+<style>@media (min-width:1101px){.rr-proof-grid{grid-template-columns:repeat(5,1fr) !important}}</style>
+<script>(function(){
+var B='https://cdn.jsdelivr.net/gh/mayadex853/Dashboards@eac4eff66e8336e7ea5d29661c3c5b0bc9033f49/wtr-homepage/media/';
+var ch=document.querySelector('.rr-tm-card[data-video-src*="chelsea-n-testimonial"]');
+if(!ch||document.querySelector('.rr-tm-card[data-video-src*="jen-h-testimonial"]'))return;
+var c=document.createElement('div');c.className='rr-tm-card';c.setAttribute('data-video-type','mp4');c.setAttribute('data-video-src',B+'jen-h-testimonial.mp4');
+c.innerHTML='<div class="rr-tm-media"><img src="'+B+'jen-h-poster.jpg" alt="Jen H."><div class="rr-tm-play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></div></div><div class="rr-tm-body"><p class="rr-tm-quote">&ldquo;I had to admit I was stuck&hellip; A new and more confident version of me has emerged.&rdquo;</p><p class="rr-tm-name">Jen H.</p><p class="rr-tm-role">Entrepreneur</p></div>';
+ch.parentNode.insertBefore(c,ch.nextSibling);
+c.addEventListener('click',function(){var m=document.getElementById('rr-tm-modal'),i=document.getElementById('rr-tm-modal-inner');if(!m||!i)return;i.innerHTML='<video src="'+c.getAttribute('data-video-src')+'" controls autoplay playsinline></video>';m.classList.add('open');});
+})();</script>
